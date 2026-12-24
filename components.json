@@ -1,0 +1,3 @@
+{ "$schema": "https://ui.shadcn.com/schema.json", "style": "new-york", "tsx": true, "rsc": true,
+  "tailwind": { "config": "tailwind.config.ts", "css": "src/app/globals.css", "baseColor": "slate" },
+  "aliases": { "components": "@/components", "utils": "@/lib/utils", "ui": "@/components/ui" } }
