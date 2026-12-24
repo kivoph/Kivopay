@@ -52,7 +52,7 @@ Vercel's Hobby plan is for non-commercial use; a paid product needs Pro.
 - **Exports** are a plan feature in the interface only; users can always read their own data.
 - Invoices are header totals (no line items or printable invoice yet).
 - Admins see accounts, payments and activity (table and action), never financial records.
-- Landing page prices are written in `src/app/page.tsx`; update them if you change plan prices.
+- Front page prices are written in `src/app/page.tsx`; update them if you change plan prices.
 
 ## 6. Database tests (local Postgres only)
 On an empty database run `supabase/tests/local_stub.sql`, the three migrations, then `supabase/tests/rls_test.sql`.

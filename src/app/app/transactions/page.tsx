@@ -7,6 +7,7 @@ import { q, useData } from '@/lib/useData';
 import { peso } from '@/lib/money';
 import { nice, today } from '@/lib/dates';
 import { exportData } from '@/lib/export';
+import { TxnIcon } from '@/components/txn-icon';
 import { useApp } from '@/components/workspace';
 import { RecordForm } from '@/components/record-form';
 import { Button } from '@/components/ui/button';
@@ -102,6 +103,7 @@ export default function Transactions() {
           <ul className="divide-y divide-line">
             {data.rows.map(t => (
               <li key={t.id} className="flex items-center gap-2 py-3">
+                <TxnIcon type={t.type} category={t.category?.name} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-medium">{t.description || t.category?.name || TYPES[t.type]}</p>
                   <p className="truncate text-xs text-slate-500">{nice(t.txn_date)} · {t.account?.name}{t.to && ' → ' + t.to.name}{t.category && ' · ' + t.category.name}</p>

@@ -2,7 +2,8 @@
 import Link from 'next/link';
 import { notFound, useParams } from 'next/navigation';
 import { useState } from 'react';
-import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { FileText, HandCoins, PieChart, Pencil, Plus, Receipt, Repeat, Tags, Target, Trash2, Users, Wallet } from 'lucide-react';
+import { IconBubble } from '@/components/txn-icon';
 import { entities, type Entity, type Field } from '@/lib/entities';
 import { db } from '@/lib/supabase/client';
 import { q, useData } from '@/lib/useData';
@@ -19,6 +20,8 @@ export default function Section() {
   if (!Object.hasOwn(entities, section)) notFound();
   return <Crud key={section} e={entities[section]} />;
 }
+
+const ICONS: Record<string, typeof Wallet> = { accounts: Wallet, categories: Tags, budgets: PieChart, goals: Target, debts: HandCoins, bills: Receipt, recurring: Repeat, contacts: Users, invoices: FileText };
 
 async function load(e: Entity, ids: string[]) {
   let query = db().from(e.view ?? e.table).select(e.select ?? '*').in('workspace_id', ids).order(e.order);
@@ -65,6 +68,7 @@ function Crud({ e }: { e: Entity }) {
             {data.map(r => (
               <li key={r.id} className="py-3">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <IconBubble icon={ICONS[e.table] ?? Wallet} />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-medium">{e.title_of(r)}</p>
                     {e.sub && <p className="text-xs capitalize text-slate-500">{e.sub(r)}</p>}

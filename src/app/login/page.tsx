@@ -1,6 +1,8 @@
 'use client';
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { z } from 'zod';
+import { K } from '@/components/brand';
 import { db } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Card, ErrorNote } from '@/components/ui/card';
@@ -37,9 +39,10 @@ export default function Login() {
   }
 
   return (
-    <main className="grid min-h-screen place-items-center p-4">
-      <Card className="w-full max-w-sm">
-        <img src="/logo.png" alt="KIVO" className="mx-auto h-20 rounded-2xl" />
+    <main className="relative grid min-h-screen place-items-center overflow-hidden p-4">
+      <span aria-hidden className="absolute -right-32 -top-40 h-[30rem] w-[30rem] rounded-full bg-brand-light" />
+      <Card className="relative w-full max-w-sm !rounded-3xl !p-7">
+        <Link href="/"><K className="mx-auto h-16" /></Link>
         <h1 className="my-4 text-center text-xl font-bold">{mode === 'signup' ? 'Create your KIVOPAY account' : mode === 'forgot' ? 'Reset password' : 'Sign in to KIVOPAY'}</h1>
         <form onSubmit={submit} className="space-y-3" noValidate>
           {mode === 'signup' && <input name="name" placeholder="Full name" autoComplete="name" maxLength={120} />}
