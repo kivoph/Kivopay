@@ -1,7 +1,8 @@
-'use client';
+ 'use client';
 import { useState } from 'react';
 import { Download, Paperclip, Pencil, Plus, Trash2 } from 'lucide-react';
 import type { Field } from '@/lib/entities';
+import { accountId } from '@/lib/banks';
 import { db } from '@/lib/supabase/client';
 import { q, useData } from '@/lib/useData';
 import { peso } from '@/lib/money';
@@ -132,7 +133,8 @@ export default function Transactions() {
           {!edit.invoice_id && !edit.debt_id && (
             <div className="mb-3 grid grid-cols-3 gap-2">{Object.entries(TYPES).map(([v, l]) => <Button key={v} type="button" size="sm" variant={edit.type === v ? 'default' : 'outline'} onClick={() => setEdit({ ...edit, type: v, category_id: null, to_account_id: null })}>{l}</Button>)}</div>
           )}
-          <RecordForm key={edit.type} fields={fields(edit.type)} initial={edit} workspaceId={current.id} onSave={async row => {
+          <RecordForm banks key={edit.type} fields={fields(edit.type)} initial={edit} workspaceId={current.id} onSave={async row => {
+            if (edit.type === 'transfer' && row.account_id === row.to_account_id) throw new Error('Choose two different accounts');
             const file = (document.getElementById('receipt') as HTMLInputElement | null)?.files?.[0];
             let receipt_path: string | undefined;
             if (file) {
@@ -143,8 +145,10 @@ export default function Transactions() {
               const up = await db().storage.from('receipts').upload(receipt_path, file);
               if (up.error) throw new Error(up.error.message);
             }
-            const body = { ...row, type: edit.type, description: row.description ?? '', to_account_id: edit.type === 'transfer' ? row.to_account_id : null, category_id: edit.type === 'transfer' ? null : row.category_id, ...(receipt_path && { receipt_path }) };
+            const body: Record<string, unknown> = { ...row, type: edit.type, description: row.description ?? '', to_account_id: edit.type === 'transfer' ? row.to_account_id : null, category_id: edit.type === 'transfer' ? null : row.category_id, ...(receipt_path && { receipt_path }) };
             try {
+              body.account_id = await accountId(body.account_id, current.id);
+              body.to_account_id = await accountId(body.to_account_id, current.id);
               await q(edit.id ? db().from('transactions').update(body).eq('id', edit.id) : db().from('transactions').insert({ ...body, workspace_id: current.id }));
             } catch (x) {
               if (receipt_path) await db().storage.from('receipts').remove([receipt_path]);
