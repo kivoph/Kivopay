@@ -6,6 +6,7 @@ import { Card } from '@/components/ui/card';
 import { K, Promo, Toggle } from '@/components/brand';
 import { DashboardView, type DashboardData } from '@/components/dashboard-view';
 import { Reveal } from '@/components/reveal';
+import { Mascot } from '@/components/mascot';
 import { Phones } from '@/components/phones';
 
 const font = Plus_Jakarta_Sans({ subsets: ['latin'] });
@@ -59,6 +60,7 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
         <section className="hero-panel rounded-[2rem] px-6 pb-40 pt-12 text-navy sm:px-12 lg:pt-16">
           <div className="grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
             <div className="hero">
+              <Mascot className="mb-4 h-28 w-28" />
               <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl">Your Money.<br />Your Business.<br />One Platform.</h1>
               <p className="mt-5 max-w-md text-lg text-slate-600">Track personal and business finances side by side, with records that stay separate.</p>
               <div className="mt-8 flex flex-wrap gap-3">
