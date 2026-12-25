@@ -37,9 +37,9 @@ const sides = [
 
 const plans = [
   ['Free', 0, ['Personal income and expenses', 'Wallets and bank accounts', '3 budgets, 2 savings goals']],
-  ['Personal Pro', 99, ['Unlimited budgets and goals', 'Debts, bills, recurring', 'Receipts and exports']],
-  ['Business Pro', 199, ['Up to 3 business profiles', 'Invoices, payables, contacts', 'Profit and loss, receipts, exports']],
-  ['Complete', 299, ['Personal and Business Pro', 'Up to 10 businesses', 'Combined view and AI assistant']],
+  ['Personal Pro', 199, ['Unlimited budgets and goals', 'Debts, bills, recurring', 'Receipts and exports']],
+  ['Business Pro', 299, ['Up to 3 business profiles', 'Invoices, payables, contacts', 'Profit and loss, receipts, exports']],
+  ['Complete', 399, ['Personal and Business Pro', 'Up to 10 businesses', 'Combined view and AI assistant']],
 ] as const;
 
 const menu = [[House, 'Dashboard'], [ArrowLeftRight, 'Transactions'], [PieChart, 'Budgets'], [BarChart3, 'Reports'], [Settings, 'Settings']] as const;
