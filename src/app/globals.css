@@ -97,4 +97,8 @@ main .mt-4.justify-between.text-brand > button:first-child {
 .dark main .mt-4.justify-between.text-brand > button,
 .dark main .mt-4.justify-between.text-brand > button:first-child {
   background: transparent;
+} 
+/* Alisin ang puting linya sa dark mode */
+.dark .divide-y > * {
+  border-color: transparent !important;
 }
