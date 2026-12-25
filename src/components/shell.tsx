@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { ArrowLeftRight, BarChart3, Bell, Bot, ChevronDown, CreditCard, FileText, HandCoins, House, LogOut, Menu, PieChart, Receipt, Repeat, Settings, Shield, Tags, Target, Truck, User, Users, Wallet, X } from 'lucide-react';
+import { ArrowLeftRight, BarChart3, Bell, Bot, ChevronDown, CreditCard, FileText, HandCoins, House, LogOut, Menu, PieChart, Receipt, Repeat, Settings, Shield, Sparkles, Tags, Target, Truck, User, Users, Wallet, X } from 'lucide-react';
 import { db } from '@/lib/supabase/client';
 import { cn } from '@/lib/utils';
 import { K, Promo, Toggle, type ToggleValue } from './brand';
@@ -16,7 +16,7 @@ const business = [['/app/receivables', 'Invoices', FileText], ['/app/payables', 
 const tail = [['/app/assistant', 'AI Assistant', Bot], ['/app/billing', 'Billing', CreditCard]] as const;
 
 export function Shell({ children }: { children: React.ReactNode }) {
-  const { profile, mode, setMode, has, workspaces, businessId, setBusinessId } = useApp();
+  const { profile, plan, mode, setMode, has, workspaces, businessId, setBusinessId } = useApp();
   const path = usePathname(), router = useRouter();
   const [open, setOpen] = useState(false);
   const businesses = workspaces.filter(w => w.type === 'business');
@@ -46,7 +46,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen lg:pl-56">
+    <div className="min-h-screen bg-gradient-to-b from-[#e8f1ff] via-[#f7faff] to-[#f7faff] lg:pl-56">
       <aside className="fixed inset-y-0 left-0 hidden w-56 overflow-y-auto border-r border-line bg-white p-4 lg:block">{nav}</aside>
       {open && (
         <div className="fixed inset-0 z-40 bg-navy/40 lg:hidden" onClick={() => setOpen(false)}>
@@ -56,9 +56,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </aside>
         </div>
       )}
-      <header className="mx-auto flex max-w-6xl items-center gap-3 px-4 pt-4 sm:px-6">
+      <header className="mx-auto flex max-w-6xl items-center gap-2 px-4 pt-4 sm:px-6">
         <Link href="/app" className="lg:hidden"><K className="h-10" /></Link>
-        <Link href="/app/notifications" aria-label="Notifications" className="ml-auto rounded-full p-2 hover:bg-brand-light"><Bell size={22} strokeWidth={2.3} /></Link>
+        <div className="ml-auto flex items-center gap-2">
+          {plan.code !== 'complete' && (
+            <Link href="/app/billing" className="flex items-center gap-1.5 rounded-full bg-gradient-to-r from-brand to-[#6a3df5] px-4 py-2 text-sm font-bold text-white shadow-lg shadow-brand/30 hover:brightness-110"><Sparkles size={16} /> Upgrade</Link>
+          )}
+          <Link href="/app/notifications" aria-label="Notifications" className="rounded-full p-2 hover:bg-brand-light"><Bell size={22} strokeWidth={2.3} /></Link>
+        </div>
         <details className="relative hidden lg:block">
           <summary className="flex cursor-pointer list-none items-center gap-2"><span className="grid h-9 w-9 place-items-center rounded-full bg-brand text-white"><User size={18} /></span><ChevronDown size={16} /></summary>
           <div className="absolute right-0 z-30 mt-2 w-56 rounded-xl border border-line bg-white p-2 text-sm shadow-xl">
