@@ -1,5 +1,5 @@
 'use client';
-import { Briefcase, Layers, User } from 'lucide-react';
+import { Briefcase, Layers, Lock, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 /** The K mark is the only logo used in the app. */
@@ -7,13 +7,13 @@ export const K = ({ className }: { className?: string }) => <img src="/k.png" al
 
 const OPTIONS = [['personal', 'Personal', User], ['business', 'Business', Briefcase], ['combined', 'Combined', Layers]] as const;
 export type ToggleValue = (typeof OPTIONS)[number][0];
-export function Toggle({ value, onPick, combined, className }: { value: ToggleValue; onPick?: (v: ToggleValue) => void; combined?: boolean; className?: string }) {
+export function Toggle({ value, onPick, combined, locked = [], className }: { value: ToggleValue; onPick?: (v: ToggleValue) => void; combined?: boolean; locked?: ToggleValue[]; className?: string }) {
   return (
     <div className={cn('flex rounded-full border border-line bg-white p-1 shadow-soft', className)}>
       {OPTIONS.filter(([v]) => combined || v !== 'combined').map(([v, label, Icon]) => (
         <button key={v} type="button" onClick={() => onPick?.(v)} aria-pressed={value === v}
-          className={cn('flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-medium', value === v && 'bg-brand text-white shadow-soft')}>
-          <Icon size={16} />{label}
+          className={cn('flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition active:scale-95', value === v ? 'bg-brand text-white shadow-soft' : 'hover:bg-brand-light')}>
+          <Icon size={16} />{label}{locked.includes(v) && <Lock size={13} aria-label="Pro feature" />}
         </button>
       ))}
     </div>
