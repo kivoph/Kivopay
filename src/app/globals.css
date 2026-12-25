@@ -135,3 +135,6 @@ button.inline-flex.rounded-xl {
 .dark .divide-y > *:active {
   background: #2b4270;
 }
+
+/* Clickable look and tap highlight on phones */
+button:not(:disabled), a[href], summary { cursor: pointer; -webkit-tap-highlight-color: rgba(8, 102, 245, 0.18); }
