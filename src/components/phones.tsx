@@ -1,5 +1,6 @@
 import { BarChart3, Briefcase, FileText, House, PieChart, Target, Users, Wallet } from 'lucide-react';
 import { K } from '@/components/brand';
+import KivoFloat from '../../components/kivo-float';
 
 function Phone({ android, label, children }: { android?: boolean; label: string; children: React.ReactNode }) {
   return (
@@ -40,22 +41,28 @@ const Bar = ({ name, percent }: { name: string; percent: number }) => (
 export function Phones() {
   return (
     <div className="flex snap-x snap-mandatory gap-6 overflow-x-auto px-2 py-6 sm:justify-center">
-      <Phone label="iPhone">
-        <Balance title="Available balance" amount="₱45,800" />
-        <Row Icon={Wallet} name="Income this month" value="₱60,000" />
-        <Row Icon={PieChart} name="Expenses" value="₱14,200" />
-        <Bar name="Monthly budget" percent={65} />
-        <Bar name="Save for Travel" percent={20} />
-        <Row Icon={Target} name="Savings" value="₱10,000" />
-      </Phone>
-      <Phone android label="Android">
-        <Balance title="Business balance" amount="₱128,350" />
-        <Row Icon={Briefcase} name="Business profiles" value="2" />
-        <Row Icon={FileText} name="Unpaid invoices" value="₱18,500" />
-        <Row Icon={Wallet} name="Payables" value="₱6,200" />
-        <Row Icon={Users} name="Contacts" value="24" />
-        <Row Icon={BarChart3} name="Profit this month" value="₱32,400" />
-      </Phone>
+      <KivoFloat>
+        <Phone label="iPhone">
+          <Balance title="Available balance" amount="₱45,800" />
+          <Row Icon={Wallet} name="Income this month" value="₱60,000" />
+          <Row Icon={PieChart} name="Expenses" value="₱14,200" />
+          <Bar name="Monthly budget" percent={65} />
+          <Bar name="Save for Travel" percent={20} />
+          <Row Icon={Target} name="Savings" value="₱10,000" />
+        </Phone>
+      </KivoFloat>
+      <KivoFloat delay={2.5}>
+        <Phone android label="Android">
+          <Balance title="Business balance" amount="₱128,350" />
+          <Row Icon={Briefcase} name="Business profiles" value="2" />
+          <Row Icon={FileText} name="Unpaid invoices" value="₱18,500" />
+          <Row Icon={Wallet} name="Payables" value="₱6,200" />
+          <Row Icon={Users} name="Contacts" value="24" />
+          <Row Icon={BarChart3} name="Profit this month" value="₱32,400" />
+        </Phone>
+      </KivoFloat>
     </div>
   );
 }
+  
+
