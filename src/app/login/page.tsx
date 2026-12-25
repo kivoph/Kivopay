@@ -16,7 +16,11 @@ export default function Login() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [info, setInfo] = useState('');
-  useEffect(() => { if (new URLSearchParams(location.search).get('mode') === 'signup') setMode('signup'); }, []);
+  useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    if (q.get('mode') === 'signup') setMode('signup');
+    if (q.get('error') === 'link') { setMode('forgot'); setError('That reset link is invalid or expired. Please request a new one, and open it in the same browser.'); }
+  }, []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); setError(''); setInfo('');
@@ -32,7 +36,8 @@ export default function Login() {
       const { data, error } = await auth.signUp({ email: f.email, password: f.password, options: { data: { full_name: f.name }, emailRedirectTo: back } });
       if (error) setError(error.message); else if (data.session) location.href = '/app'; else setInfo('Check your email to confirm your account.');
     } else {
-      const { error } = await auth.resetPasswordForEmail(f.email, { redirectTo: back + '?next=/reset-password' });
+      document.cookie = 'kivo_reset=1; path=/; max-age=3600; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+      const { error } = await auth.resetPasswordForEmail(f.email, { redirectTo: back });
       if (error) setError(error.message); else setInfo('If that email has an account, a reset link is on its way.');
     }
     setBusy(false);
