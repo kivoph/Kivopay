@@ -55,30 +55,30 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
           <Button asChild variant="outline" className="ml-auto rounded-full sm:ml-4"><Link href="/login">Sign in</Link></Button>
         </header>
 
-        <section className="rounded-[2rem] bg-[#07153a] bg-[radial-gradient(ellipse_at_top_right,#0866f5,transparent_65%)] px-6 pb-40 pt-12 text-white sm:px-12 lg:pt-16">
+        <section className="hero-panel rounded-[2rem] px-6 pb-40 pt-12 text-navy sm:px-12 lg:pt-16">
           <div className="grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
             <div className="hero">
               <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl">Your Money.<br />Your Business.<br />One Platform.</h1>
-              <p className="mt-5 max-w-md text-lg text-blue-100">Track personal and business finances side by side, with records that stay separate.</p>
+              <p className="mt-5 max-w-md text-lg text-slate-600">Track personal and business finances side by side, with records that stay separate.</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Button asChild className="rounded-full !bg-white px-8 !text-[#07153a]"><Link href="/login?mode=signup">Start free</Link></Button>
-                <Button asChild variant="outline" className="rounded-full !border-white/40 !bg-transparent px-8 !text-white"><a href="#pricing">See plans</a></Button>
+                <Button asChild className="rounded-full px-8"><Link href="/login?mode=signup">Start free</Link></Button>
+                <Button asChild variant="outline" className="rounded-full px-8"><a href="#pricing">See plans</a></Button>
               </div>
             </div>
             <div aria-label="Sample balances" className="space-y-3">
               {([[User, 'Personal', '₱45,800', 'lg:mr-10'], [Briefcase, 'Business', '₱128,350', 'lg:ml-10']] as const).map(([Icon, label, amount, shift]) => (
-                <div key={label} className={'rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur ' + shift}>
-                  <p className="flex items-center gap-2 text-sm text-blue-100"><Icon size={16} />{label} balance</p>
+                <div key={label} className={'rounded-2xl border border-line bg-white p-5 shadow-soft ' + shift}>
+                  <p className="flex items-center gap-2 text-sm text-brand"><Icon size={16} />{label} balance</p>
                   <p className="mt-1 text-3xl font-bold tabular-nums">{amount}</p>
                 </div>
               ))}
-              <p className="text-center text-xs text-blue-200">Sample figures</p>
+              <p className="text-center text-xs text-slate-500">Sample figures</p>
             </div>
           </div>
         </section>
 
         <section aria-label="App preview with sample data" className="relative -mt-28 select-none text-navy">
-          <div className="mx-auto hidden max-w-5xl overflow-hidden rounded-3xl border border-line bg-white shadow-[0_40px_90px_-35px_rgba(7,21,58,.55)] lg:flex" inert>
+          <div className="mx-auto hidden max-w-5xl overflow-hidden rounded-3xl border border-line bg-white shadow-[0_40px_90px_-35px_rgba(8,102,245,.4)] lg:flex" inert>
             <aside className="w-48 shrink-0 border-r border-line p-4">
               <K className="mx-auto mb-6" />
               {menu.map(([Icon, label], i) => <p key={label} className={'mb-1 flex items-center gap-3 rounded-xl px-3 py-3 text-sm ' + (i === 0 ? 'bg-brand font-semibold text-white' : '')}><Icon size={19} />{label}</p>)}
@@ -104,7 +104,7 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
           <h2 className="max-w-lg text-3xl font-extrabold tracking-tight sm:text-4xl">Two sides of your money, never mixed up</h2>
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             {sides.map(({ title, Icon, items }, i) => (
-              <div key={title} className={'rounded-3xl p-7 ' + (i === 0 ? 'bg-[#eef5ff]' : 'bg-[#07153a] text-white')}>
+              <div key={title} className={'rounded-3xl p-7 ' + (i === 0 ? 'tint' : 'border border-line bg-white shadow-soft')}>
                 <h3 className="flex items-center gap-3 text-xl font-bold"><Icon size={22} />{title}</h3>
                 {items.map(([ItemIcon, name, text]) => (
                   <div key={name} className="mt-6 flex gap-4">
@@ -134,7 +134,7 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
           </div>
         </section>
 
-        <section data-reveal className="mt-20 rounded-3xl bg-[#eef5ff] px-6 py-14 text-center">
+        <section data-reveal className="tint mt-20 rounded-3xl px-6 py-14 text-center">
           <h2 className="text-3xl font-extrabold tracking-tight">Start with the Free plan</h2>
           <p className="mt-2 text-slate-600">Add your first wallet and record your first expense.</p>
           <Button asChild className="mt-6 rounded-full px-8"><Link href="/login?mode=signup">Start free</Link></Button>
