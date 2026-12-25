@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import type { Field } from '@/lib/entities';
+import { BANK_GROUPS } from '@/lib/banks';
 import { db } from '@/lib/supabase/client';
 import { q, useData } from '@/lib/useData';
 import { Button } from './ui/button';
@@ -22,8 +23,8 @@ export function parse(fields: Field[], form: FormData) {
   return row;
 }
 
-export function RecordForm({ fields, initial, workspaceId, onSave }: {
-  fields: Field[]; initial?: Record<string, any>; workspaceId: string; onSave: (row: Record<string, unknown>, form: FormData) => Promise<void>;
+export function RecordForm({ fields, initial, workspaceId, onSave, banks }: {
+  banks?: boolean; fields: Field[]; initial?: Record<string, any>; workspaceId: string; onSave: (row: Record<string, unknown>, form: FormData) => Promise<void>;
 }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -49,11 +50,19 @@ export function RecordForm({ fields, initial, workspaceId, onSave }: {
         const value = initial?.[f.name] ?? f.initial ?? '';
         if (f.type === 'checkbox') return <label key={f.name} className="flex items-center gap-2 text-sm"><input className="!w-4" type="checkbox" name={f.name} defaultChecked={!!value} />{f.label}</label>;
         const opts = f.options ?? options[f.name];
+        const presets = banks && f.from?.table === 'accounts';
+        const taken = new Set(opts?.map(([, l]) => l.toLowerCase()));
         return (
           <label key={f.name} className="block text-sm font-medium">
             <span className="mb-1 block">{f.label}</span>
             {f.type === 'select'
-              ? <select name={f.name} defaultValue={String(value)}>{(!f.options) && <option value="">{opts?.length ? 'Choose...' : 'None yet, add one first'}</option>}{opts?.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
+              ? <select name={f.name} defaultValue={String(value)}>{(!f.options) && <option value="">{presets || opts?.length ? 'Choose...' : 'None yet, add one first'}</option>}{opts?.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                  {presets && BANK_GROUPS.map(([type, group, names]) => (
+                    <optgroup key={group} label={group}>
+                      {names.filter(n => !taken.has(n.toLowerCase())).map(n => <option key={n} value={`new:${type}:${n}`}>{n}</option>)}
+                    </optgroup>
+                  ))}
+                </select>
               : <input name={f.name} type={f.type === 'money' ? 'number' : f.type} step={f.type === 'money' ? '0.01' : undefined} inputMode={f.type === 'money' ? 'decimal' : undefined} defaultValue={String(value)} maxLength={300} />}
           </label>
         );
