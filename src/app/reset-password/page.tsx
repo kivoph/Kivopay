@@ -6,7 +6,12 @@ import { Card, ErrorNote } from '@/components/ui/card';
 export default function Reset() {
   const [error, setError] = useState('');
   const [ready, setReady] = useState<boolean | null>(null);
-  useEffect(() => { db().auth.getSession().then(({ data }) => setReady(!!data.session)); }, []);
+  useEffect(() => {
+    (async () => {
+      const { data } = await db().auth.getSession();
+      setReady(!!data.session);
+    })();
+  }, []);
   return (
     <main className="grid min-h-screen place-items-center p-4">
       <Card className="w-full max-w-sm">
