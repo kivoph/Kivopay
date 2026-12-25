@@ -102,3 +102,36 @@ main .mt-4.justify-between.text-brand > button:first-child {
 .dark .divide-y > * {
   border-color: transparent !important;
 }
+/* Mark all read: hindi na lalagpas */
+button.inline-flex.rounded-xl {
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-height: 2.5rem;
+}
+
+/* Pantay ang Personal, Business, Combined */
+*:has(> * > svg.lucide-user):has(> * > svg.lucide-layers) {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+}
+*:has(> * > svg.lucide-user):has(> * > svg.lucide-layers) > * {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: center;
+  gap: 0.375rem;
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+  font-size: 0.8125rem;
+}
+
+/* Kita kapag pinindot ang reminder */
+.divide-y > * {
+  cursor: pointer;
+}
+.divide-y > *:active {
+  background: #dbeafe;
+}
+.dark .divide-y > *:active {
+  background: #2b4270;
+}
