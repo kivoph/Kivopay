@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import qr from '@/gcash-qr.png';
 import { db } from '@/lib/supabase/client';
 import { q, useData } from '@/lib/useData';
 import { peso } from '@/lib/money';
@@ -9,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Card, Empty, ErrorNote, Loading } from '@/components/ui/card';
 import { Dialog } from '@/components/ui/dialog';
 
-const PAY = { gcash: process.env.NEXT_PUBLIC_PAY_GCASH, maya: process.env.NEXT_PUBLIC_PAY_MAYA, bank: process.env.NEXT_PUBLIC_PAY_BANK };
+const PAY = { gcash: process.env.NEXT_PUBLIC_PAY_GCASH || 'Scan the QR code below', maya: process.env.NEXT_PUBLIC_PAY_MAYA, bank: process.env.NEXT_PUBLIC_PAY_BANK };
 
 export default function Billing() {
   const { profile, plan } = useApp();
@@ -46,14 +47,14 @@ export default function Billing() {
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">Billing</h1>
-      <Card className="bg-brand-light">
-        <p className="font-semibold">Current plan: {plan.name}</p>
+      <Card className="!border-0 bg-gradient-to-br from-navy to-brand text-white">
+        <p className="text-lg font-bold">Current plan: {plan.name}</p>
         {plan.code !== 'free' && <p className="text-sm">Active until {nice(today(new Date(data.sub.current_period_end)))}</p>}
       </Card>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {data.plans.map(p => (
-          <Card key={p.code}>
-            <h2 className="font-semibold">{p.name}</h2><p className="my-2 text-2xl font-bold">{peso(p.price)}<span className="text-sm font-normal">/mo</span></p>
+          <Card key={p.code} className={p.code === 'complete' ? '!border-brand ring-2 ring-brand' : ''}>
+            <h2 className="font-semibold">{p.name}</h2><p className="my-2 text-3xl font-bold text-brand">{peso(p.price)}<span className="text-sm font-normal">/mo</span></p>
             {Number(p.price) > 0 && <Button className="w-full" variant={p.code === plan.code ? 'outline' : 'default'} onClick={() => { setError(''); setChoose(p); }}>{p.code === plan.code ? 'Renew' : 'Choose'}</Button>}
           </Card>
         ))}
@@ -75,6 +76,10 @@ export default function Billing() {
               {choose.code !== plan.code && plan.code !== 'free' && <p className="rounded-lg bg-amber-50 p-2">Once approved, this replaces {plan.name} right away. Unused days are not carried over.</p>}
               <p>Send the exact amount, then submit the reference number for review.</p>
               <ul>{methods.map(([k, v]) => <li key={k}><b className="capitalize">{k}:</b> {v}</li>)}</ul>
+              <figure className="text-center">
+                <img src={qr.src} alt="GCash QR code" width={544} height={630} className="mx-auto w-52 rounded-xl border border-line" />
+                <a href={qr.src} download="gcash-qr.png" className="font-semibold text-brand">Save QR to your phone</a>
+              </figure>
               <label className="block">Paid with<select name="method">{methods.map(([k]) => <option key={k} value={k}>{k.toUpperCase()}</option>)}</select></label>
               <label className="block">Reference number<input name="reference_no" maxLength={60} /></label>
               <label className="block">Screenshot (optional)<input name="proof" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" /></label>
