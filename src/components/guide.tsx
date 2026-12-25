@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { db } from '@/lib/supabase/client';
 import { Button } from './ui/button';
 import { Mascot } from './mascot';
+import { GuideDemo } from './guide-demo';
 import { useApp, type Plan } from './workspace';
 
 const TIMES = 3; // shown on this many sign-ins
@@ -77,10 +78,11 @@ export function Guide() {
 
   return (
     <div role="dialog" aria-modal="true" aria-label="Getting started guide" className="fixed inset-0 z-[60] flex items-end justify-center bg-black/50 p-4 sm:items-center">
-      <div className="w-full max-w-sm rounded-3xl bg-white p-6 text-center shadow-2xl">
-        <Mascot className="mx-auto h-32 w-32" />
+      <div className="max-h-[90vh] w-full max-w-sm overflow-y-auto rounded-3xl bg-white p-6 text-center shadow-2xl">
+        <Mascot className="mx-auto h-24 w-24" />
         <h2 className="mt-2 text-xl font-bold">{title}</h2>
         <p className="mt-2 min-h-[4.5rem] text-sm text-slate-600">{text}</p>
+        <GuideDemo title={title} />
         <div className="my-4 flex flex-wrap justify-center gap-1.5" aria-label={`Step ${step + 1} of ${STEPS.length}`}>
           {STEPS.map(([t], i) => <span key={t} className={'h-2 rounded-full transition-all ' + (i === step ? 'w-6 bg-brand' : 'w-2 bg-brand/25')} />)}
         </div>
