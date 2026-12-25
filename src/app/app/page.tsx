@@ -18,7 +18,7 @@ export default function Dashboard() {
   const [range, setRange] = useState<'month' | 'year'>('month');
   const [name, setName] = useState('');
   useEffect(() => {
-    db().auth.getUser().then(({ data }) => {
+    db().auth.getUser().then(({ data }: any) => {
       const meta = data.user?.user_metadata;
       setName(meta?.full_name || meta?.name || meta?.fullName || '');
     });
