@@ -1,8 +1,28 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-body { @apply bg-[#f7faff] text-navy antialiased; }
+body { @apply bg-[#f3f8ff] text-navy antialiased; }
 input, select, textarea { @apply w-full rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20; }
+
+/* Light blue look, used by the front page and user pages */
+.hero-panel { background: linear-gradient(135deg, #d6eaff, #eef6ff 55%, #cfe6ff); }
+.tint { background: #e6f2ff; }
+.rounded-2xl.border-line { border-radius: 1.25rem; box-shadow: 0 10px 30px -18px rgba(8,102,245,.35); }
+.theme-sun { display: none; }
+
+/* Dark theme: soft blue, not navy black */
+.dark { color-scheme: dark; }
+.dark body { background: #17243d; color: #e8f1ff; }
+.dark .bg-white, .dark .bg-white.text-brand, .dark input, .dark select, .dark textarea { background-color: #213252; }
+.dark .bg-\[\#f7faff\], .dark .bg-\[\#fbfdff\] { background-color: #1b2a47; }
+.dark .bg-brand-light, .dark .tint, .dark .hover\:bg-brand-light:hover { background-color: #2b4270; }
+.dark .hero-panel { background: linear-gradient(135deg, #2a4573, #1f3154 60%, #2d4d80); }
+.dark .border-line, .dark .divide-line > * + * { border-color: #38507a; }
+.dark .text-navy { color: #e8f1ff; }
+.dark .text-brand { color: #8cc2ff; }
+.dark .text-slate-500, .dark .text-slate-600, .dark .text-slate-700 { color: #b9cbe8; }
+.dark [stroke="#e3ecfb"], .dark [stroke="#dbe9ff"] { stroke: #38507a; }
+.dark .bg-amber-50, .dark .\!bg-amber-50 { background-color: #4a3d1c !important; }
 
 /* Front page motion */
 @media (prefers-reduced-motion: no-preference) {
@@ -10,15 +30,9 @@ input, select, textarea { @apply w-full rounded-xl border border-line bg-white p
   .hero > * { animation: rise .7s ease-out both; }
   .hero > :nth-child(2) { animation-delay: .12s; }
   .hero > :nth-child(3) { animation-delay: .24s; }
-  .hero > :nth-child(4) { animation-delay: .36s; }
-  .blob { animation: drift 12s ease-in-out infinite alternate; }
-  .blob-2 { animation-duration: 9s; animation-direction: alternate-reverse; }
-  .preview { animation: rise .9s .45s ease-out both, float 6s 1.4s ease-in-out infinite; }
   [data-reveal] { transition: opacity .7s, transform .7s; }
   [data-reveal].waiting { opacity: 0; transform: translateY(32px); }
   .lift { transition: transform .25s, box-shadow .25s; }
   .lift:hover { transform: translateY(-6px); box-shadow: 0 18px 40px -20px rgba(8,102,245,.45); }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
-@keyframes drift { to { transform: translate(-60px, 70px) scale(1.15); } }
-@keyframes float { 50% { transform: translateY(-10px); } }
