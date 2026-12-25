@@ -22,7 +22,6 @@ export function ThemeToggle({ inline = false }: { inline?: boolean }) {
     const eyes = new Map<HTMLInputElement, HTMLButtonElement>();
 
     function sync() {
-      // Toggle: tabi ng Sign in sa home, itaas ng sign in card sa login
       if (!span.isConnected) {
         if (pathname === "/") {
           const link = document.querySelector<HTMLAnchorElement>('header a[href="/login"]');
@@ -37,10 +36,18 @@ export function ThemeToggle({ inline = false }: { inline?: boolean }) {
             span.className = "absolute right-4 top-4 flex";
             card.appendChild(span);
           }
+        } else if (pathname.startsWith("/app")) {
+          // Tabi ng notification bell
+          const bell = Array.from(document.querySelectorAll("svg.lucide-bell"))
+            .map((svg) => svg.closest<HTMLElement>("a, button"))
+            .find((el) => el && el.offsetParent !== null);
+          if (bell) {
+            span.className = "ml-auto mr-2 flex items-center";
+            bell.before(span);
+          }
         }
       }
 
-      // Show password sa lahat ng password field
       eyes.forEach((button, input) => {
         if (!input.isConnected) {
           button.remove();
