@@ -1,9 +1,12 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { db } from '@/lib/supabase/client';
 import { Button } from './ui/button';
 import { Mascot } from './mascot';
 import { useApp, type Plan } from './workspace';
+
+const TIMES = 3; // shown on this many sign-ins
 
 type Step = [title: string, text: string];
 
@@ -48,15 +51,27 @@ export function Guide() {
   const STEPS = stepsFor(plan);
   const router = useRouter();
   const [step, setStep] = useState<number | null>(null);
-  // one guide per plan, so upgrading shows the new features
-  const key = `kp.guide.${profile.id}.${plan.code}`;
+  // counted per plan, so upgrading shows the new features
+  const key = `kp.guide2.${profile.id}.${plan.code}`;
 
   useEffect(() => {
-    try { setStep(localStorage.getItem(key) ? null : 0); } catch {}
+    let active = true;
+    db().auth.getUser().then(({ data }: any) => {
+      if (!active) return;
+      try {
+        const at = data.user?.last_sign_in_at ?? '';
+        const seen = JSON.parse(localStorage.getItem(key) || '{"n":0}');
+        if (seen.off || seen.n >= TIMES || seen.at === at) return;
+        localStorage.setItem(key, JSON.stringify({ n: seen.n + 1, at }));
+        setStep(0);
+      } catch {}
+    });
+    return () => { active = false; };
   }, [key]);
 
   if (step === null) return null;
-  const close = () => { try { localStorage.setItem(key, 'done'); } catch {} setStep(null); };
+  const close = () => setStep(null);
+  const never = () => { try { localStorage.setItem(key, JSON.stringify({ off: true })); } catch {} close(); };
   const last = step === STEPS.length - 1;
   const [title, text] = STEPS[step];
 
@@ -76,7 +91,7 @@ export function Guide() {
           <Button variant="outline" className="flex-1 rounded-full" onClick={step ? () => setStep(step - 1) : close}>{step ? 'Back' : 'Skip'}</Button>
           <Button variant={title.includes('🔒') ? 'outline' : 'default'} className="flex-1 rounded-full" onClick={() => { if (!last) return setStep(step + 1); close(); router.push('/app/accounts'); }}>{last ? 'Add my wallet' : 'Next'}</Button>
         </div>
-        {step > 0 && !last && <button type="button" onClick={close} className="mt-3 text-xs text-slate-500 underline">Skip guide</button>}
+        <button type="button" onClick={never} className="mt-3 text-xs text-slate-500 underline">Don’t show again</button>
       </div>
     </div>
   );
