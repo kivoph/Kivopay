@@ -6,6 +6,7 @@ import { all } from '@/lib/paging';
 import { sum } from '@/lib/money';
 import { greeting, monthEnd, monthStart, nice, today } from '@/lib/dates';
 import { series, summarize, type Row } from '@/lib/summary';
+import { Mascot } from '@/components/mascot';
 import { useApp } from '@/components/workspace';
 import { DashboardView } from '@/components/dashboard-view';
 import { ErrorNote, Loading } from '@/components/ui/card';
@@ -48,9 +49,12 @@ export default function Dashboard() {
 
   return (
     <>
-      <div className="mb-4">
-        <h1 className="text-3xl font-bold sm:text-4xl">{greeting()}</h1>
-        <p className="mt-1 text-slate-500">{current ? (business ? current.name + ' at a glance.' : 'Your finances, all in one place.') : 'Personal and business combined.'}</p>
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <div>
+          <h1 className="text-3xl font-bold sm:text-4xl">{greeting()}</h1>
+          <p className="mt-1 text-slate-500">{current ? (business ? current.name + ' at a glance.' : 'Your finances, all in one place.') : 'Personal and business combined.'}</p>
+        </div>
+        <Mascot className="h-20 w-20 shrink-0" />
       </div>
       <DashboardView d={{ ...data, ...summarize(data.month), business: mode !== 'personal', chart }}
         range={<select aria-label="Period" className="!w-auto !py-1.5" value={range} onChange={e => setRange(e.target.value as 'month' | 'year')}><option value="month">This Month</option><option value="year">This Year</option></select>} />
