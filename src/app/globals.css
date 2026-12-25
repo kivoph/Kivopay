@@ -3,3 +3,22 @@
 @tailwind utilities;
 body { @apply bg-[#f7faff] text-navy antialiased; }
 input, select, textarea { @apply w-full rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20; }
+
+/* Front page motion */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .hero > * { animation: rise .7s ease-out both; }
+  .hero > :nth-child(2) { animation-delay: .12s; }
+  .hero > :nth-child(3) { animation-delay: .24s; }
+  .hero > :nth-child(4) { animation-delay: .36s; }
+  .blob { animation: drift 12s ease-in-out infinite alternate; }
+  .blob-2 { animation-duration: 9s; animation-direction: alternate-reverse; }
+  .preview { animation: rise .9s .45s ease-out both, float 6s 1.4s ease-in-out infinite; }
+  [data-reveal] { transition: opacity .7s, transform .7s; }
+  [data-reveal].waiting { opacity: 0; transform: translateY(32px); }
+  .lift { transition: transform .25s, box-shadow .25s; }
+  .lift:hover { transform: translateY(-6px); box-shadow: 0 18px 40px -20px rgba(8,102,245,.45); }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes drift { to { transform: translate(-60px, 70px) scale(1.15); } }
+@keyframes float { 50% { transform: translateY(-10px); } }
