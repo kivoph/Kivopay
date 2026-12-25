@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { db } from '@/lib/supabase/client';
 import { q, useData } from '@/lib/useData';
 import { all } from '@/lib/paging';
@@ -16,6 +16,13 @@ const monthName = (ym: string) => new Date(ym + '-01T00:00:00Z').toLocaleDateStr
 export default function Dashboard() {
   const { ids, mode, current, version } = useApp();
   const [range, setRange] = useState<'month' | 'year'>('month');
+  const [name, setName] = useState('');
+  useEffect(() => {
+    db().auth.getUser().then(({ data }) => {
+      const meta = data.user?.user_metadata;
+      setName(meta?.full_name || meta?.name || meta?.fullName || '');
+    });
+  }, []);
   const { data, error, reload } = useData(async () => {
     const from = monthStart(), to = monthEnd();
     const totals = (start: string) => all<Row>(() => db().rpc('report_totals', { ws: ids, from_date: start, to_date: to }));
@@ -51,7 +58,7 @@ export default function Dashboard() {
     <>
       <div className="mb-4 flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold sm:text-4xl">{greeting()}</h1>
+          <h1 className="text-3xl font-bold sm:text-4xl">{greeting(undefined, name)}</h1>
           <p className="mt-1 text-slate-500">{current ? (business ? current.name + ' at a glance.' : 'Your finances, all in one place.') : 'Personal and business combined.'}</p>
         </div>
         <Mascot className="h-20 w-20 shrink-0" />
