@@ -7,7 +7,9 @@ export const monthEnd = (d = today()) => {
 };
 export const nice = (d?: string | null) =>
   d ? new Date(d.slice(0, 10) + 'T00:00:00Z').toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '';
-export const greeting = (now = new Date()) => {
+export const greeting = (now = new Date(), name?: string | null) => {
   const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Manila', hour: '2-digit', hourCycle: 'h23' }).format(now));
-  return h < 12 ? 'Good morning!' : h < 18 ? 'Good afternoon!' : 'Good evening!';
+  const hello = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+  const first = name?.trim().split(/\s+/)[0];
+  return first ? `${hello}, ${first}!` : `${hello}!`;
 };
