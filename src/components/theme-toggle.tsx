@@ -13,7 +13,9 @@ function toggleTheme() {
 }
 
 export function ThemeToggle({ inline = false }: { inline?: boolean }) {
-  const pathname = usePathname();
+  const path = usePathname();
+  // one value for all user pages, so the switch is not removed when moving between them
+  const pathname = path.startsWith("/app") ? "/app" : path;
   const [host, setHost] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
