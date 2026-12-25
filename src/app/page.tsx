@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import { Plus_Jakarta_Sans } from 'next/font/google';
-import { ArrowLeftRight, BarChart3, Bell, Briefcase, Check, FileText, House, PieChart, Settings, ShieldCheck, Target, User, Wallet } from 'lucide-react';
+import { ArrowLeftRight, BarChart3, Briefcase, Check, FileText, House, PieChart, Settings, ShieldCheck, Target, User, Wallet } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { K, Promo, Toggle } from '@/components/brand';
 import { DashboardView, type DashboardData } from '@/components/dashboard-view';
 import { Reveal } from '@/components/reveal';
+import { Phones } from '@/components/phones';
 
 const font = Plus_Jakarta_Sans({ subsets: ['latin'] });
 
@@ -92,11 +93,7 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
               <DashboardView d={sample} />
             </div>
           </div>
-          <div className="mx-auto max-w-[22rem] rounded-[2.6rem] border-[9px] border-[#14161c] bg-[#f7faff] p-3 shadow-2xl lg:hidden" inert>
-            <div className="mb-3 flex items-center justify-between"><K className="h-8" /><Bell size={20} /></div>
-            <Toggle value="personal" className="mb-3" />
-            <DashboardView d={{ ...sample, recent: sample.recent.slice(0, 2) }} mobile />
-          </div>
+          <Phones />
           <p className="mt-3 text-center text-xs text-slate-500">Preview with sample figures.</p>
         </section>
 
