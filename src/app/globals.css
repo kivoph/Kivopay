@@ -81,4 +81,11 @@ main .mt-4.justify-between.text-brand > button:first-child {
 }
 .dark main .mt-4.justify-between.text-brand > button:first-child {
   background: #2b4270;
+} 
+/* Parehong kulay ang mga button, walang gradient */
+main .mt-4.justify-between.text-brand > button {
+  background: #eaf3ff;
+}
+.dark main .mt-4.justify-between.text-brand > button {
+  background: #2b4270;
 }
