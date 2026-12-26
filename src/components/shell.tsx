@@ -13,7 +13,7 @@ const shared = [['/app/accounts', 'Wallets & Banks', Wallet], ['/app/categories'
 const money = [['/app/debts', 'Debts', HandCoins], ['/app/bills', 'Bills', Receipt], ['/app/recurring', 'Recurring', Repeat]] as const;
 const personal = [['/app/goals', 'Savings Goals', Target], ...money] as const;
 const business = [['/app/receivables', 'Invoices', FileText], ['/app/payables', 'Payables', Receipt], ['/app/customers', 'Customers', Users], ['/app/suppliers', 'Suppliers', Truck], ...money] as const;
-const tail = [['/app/assistant', 'AI Assistant', Bot], ['/app/billing', 'Billing', CreditCard]] as const;
+const tail = [['/app/smart', 'Quick Add & Insights', Sparkles], ['/app/assistant', 'AI Assistant', Bot], ['/app/billing', 'Billing', CreditCard]] as const;
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const { profile, plan, mode, setMode, has, workspaces, businessId, setBusinessId } = useApp();
@@ -28,7 +28,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     if (m === 'business' && !businesses.length) return router.push('/app/settings');
     setMode(m);
     // section pages differ per workspace, so go home if this one no longer applies
-    if (!['/app', '/app/transactions', '/app/budgets', '/app/reports', '/app/billing', '/app/settings', '/app/assistant'].includes(path)) router.push('/app');
+    if (!['/app', '/app/transactions', '/app/budgets', '/app/reports', '/app/billing', '/app/settings', '/app/assistant', '/app/smart'].includes(path)) router.push('/app');
   };
   const signOut = async () => { await db().auth.signOut(); location.href = '/login'; };
 
