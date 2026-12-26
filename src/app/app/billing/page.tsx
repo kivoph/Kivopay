@@ -60,6 +60,7 @@ export default function Billing() {
         ))}
       </div>
       <p className="text-sm text-slate-500">Plans are prepaid monthly and do not auto-charge. When one ends, you return to Free and keep your records.</p>
+      <p className="flex flex-wrap gap-4 text-sm font-semibold text-brand"><a href="mailto:ersonceriaa9@gmail.com?subject=KivoPay%20payment%20help">Contact support</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms</a></p>
       <Card>
         <h2 className="mb-2 font-semibold">Billing history</h2>
         {!data.payments.length ? <Empty>No payments yet.</Empty> : data.payments.map(p => (
