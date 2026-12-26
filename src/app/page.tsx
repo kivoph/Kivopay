@@ -139,7 +139,7 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
           <Button asChild className="mt-6 rounded-full px-8"><Link href="/login?mode=signup">Start free</Link></Button>
         </section>
 
-        <footer className="mt-14 flex flex-col items-center gap-2 border-t border-line py-6 text-sm text-slate-500"><K className="h-7" /><p className="flex items-center gap-1"><ShieldCheck size={15} /> Your records are visible only to your account.</p></footer>
+        <footer className="mt-14 flex flex-col items-center gap-2 border-t border-line py-6 text-sm text-slate-500"><K className="h-7" /><p className="flex items-center gap-1"><ShieldCheck size={15} /> Your records are visible only to your account.</p><p className="flex gap-4"><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms</Link><a href="mailto:ersonceriaa9@gmail.com">Contact support</a></p></footer>
       </div>
     </div>
   );
