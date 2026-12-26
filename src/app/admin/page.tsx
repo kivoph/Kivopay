@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { db } from '@/lib/supabase/client';
 import { q, useData } from '@/lib/useData';
 import { peso } from '@/lib/money';
@@ -8,6 +8,7 @@ import { nice, today } from '@/lib/dates';
 import { IncomeExpenseChart } from '@/components/charts';
 import { Button } from '@/components/ui/button';
 import { Card, Empty, ErrorNote, Loading } from '@/components/ui/card';
+import { UserStatus } from '@/components/presence';
 
 const TABS = ['Overview', 'Payments', 'Users', 'Plans', 'Activity'] as const;
 
@@ -28,6 +29,9 @@ export default function Admin() {
     ]);
     return { stats, users, payments, plans, activity };
   }, []);
+
+  // refresh so the online status stays current
+  useEffect(() => { const t = setInterval(reload, 30000); return () => clearInterval(t); }, [reload]);
 
   const act = async (fn: () => PromiseLike<any>) => { setProblem(''); try { await q(fn()); reload(); } catch (x) { setProblem((x as Error).message); } };
   const proof = async (path: string) => {
@@ -70,7 +74,7 @@ export default function Admin() {
         const sub = Array.isArray(u.subscriptions) ? u.subscriptions[0] : u.subscriptions;
         return (
           <div key={u.id} className="flex flex-wrap items-center gap-2 border-b border-line py-3 text-sm">
-            <div className="mr-auto"><p className="font-medium">{u.email}{u.is_admin && ' (admin)'}{u.is_suspended && ' · suspended'}</p><p className="text-xs text-slate-500">Joined {nice(today(new Date(u.created_at)))}{sub?.current_period_end && ' · paid until ' + nice(today(new Date(sub.current_period_end)))}</p></div>
+            <div className="mr-auto"><p className="font-medium">{u.email}{u.is_admin && ' (admin)'}{u.is_suspended && ' · suspended'}</p><p className="text-xs text-slate-500">Joined {nice(today(new Date(u.created_at)))}{sub?.current_period_end && ' · paid until ' + nice(today(new Date(sub.current_period_end)))}</p><UserStatus u={u} /></div>
             <select aria-label="Plan" className="!w-auto" value={sub?.plan_code ?? 'free'} onChange={e => confirm(`Set ${u.email} to ${e.target.value}? Paid plans run 30 days from now.`) && act(() => db().rpc('admin_set_subscription', { target: u.id, plan: e.target.value, ends: new Date(Date.now() + 30 * 86400000).toISOString() }))}>
               {data.plans.map(p => <option key={p.code} value={p.code}>{p.name}</option>)}
             </select>
