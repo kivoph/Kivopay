@@ -14,12 +14,14 @@ export function Presence() {
   return null;
 }
 
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
 export function UserStatus({ u }: { u: any }) {
-  if (!u.last_seen) return <p className="text-xs text-slate-500">○ Not seen yet</p>;
-  const mins = (from: string) => Math.max(0, Math.floor((Date.now() - new Date(from).getTime()) / 60000));
-  const ago = mins(u.last_seen);
-  const total = Math.floor(u.online_seconds / 60);
-  return ago < 2
-    ? <p className="text-xs font-semibold text-green-600">● Online · {mins(u.online_since)} min · total {total} min</p>
-    : <p className="text-xs text-slate-500">○ Offline · last seen {ago < 60 ? `${ago} min` : ago < 1440 ? `${Math.floor(ago / 60)} hr` : `${Math.floor(ago / 1440)} d`} ago · total {total} min</p>;
+  if (!u.last_seen) return <p className="text-xs text-slate-500">○ No activity yet</p>;
+  const seen = new Date(u.last_seen);
+  const mins = Math.max(0, Math.floor((Date.now() - seen.getTime()) / 60000));
+  if (mins < 2) return <p className="text-xs font-semibold text-green-600">● Active now</p>;
+  const ago = mins < 60 ? plural(mins, 'minute') : mins < 1440 ? plural(Math.floor(mins / 60), 'hour') : plural(Math.floor(mins / 1440), 'day');
+  const time = seen.toLocaleString('en-PH', { timeZone: 'Asia/Manila', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  return <p className="text-xs text-slate-500">○ Active {ago} ago · {time}</p>;
 }
